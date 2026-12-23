@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-brand: var(--brand);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-scrim: var(--scrim);
+  --radius-control: var(--radius);
+  --radius-panel: var(--radius-floating);
+  --shadow-float: var(--shadow-floating);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+:root {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #0561f0;
+  --primary-foreground: #ffffff;
+  --brand: #006ffd;
+  --secondary: #f7f7f7;
+  --secondary-foreground: #0a0a0a;
+  --muted: #f7f7f7;
+  --muted-foreground: #6b6b6b;
+  --accent: #f7f7f7;
+  --accent-foreground: #0a0a0a;
+  --destructive: #d92d20;
+  --destructive-foreground: #ffffff;
+  --border: #e5e5e5;
+  --input: #e5e5e5;
+  --ring: #0561f0;
+  --scrim: rgb(10 10 10 / 0.16);
+  --radius: 0.5rem;
+  --radius-floating: 0.75rem;
+  --shadow-floating:
+    0 0 0 1px rgb(10 10 10 / 0.06), 0 2px 6px rgb(10 10 10 / 0.05), 0 16px 40px rgb(10 10 10 / 0.12);
+  /* Height of the bottom bar on phones. */
+  --bar: calc(4rem + env(safe-area-inset-bottom));
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  button,
+  a,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  [data-returning]:focus-visible {
+    outline-color: transparent;
+  }
+}
+
+/* Fine diagonal lines: the part of an agreed amount that hasn't been spent. */
+@utility hatch {
+  background-image: repeating-linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--primary) 45%, transparent) 0 1px,
+    transparent 1px 4px
+  );
+}
+
+/* The site sets button and field labels in mono capitals. Nothing else uses them. */
+@utility mono-label {
+  font-family: var(--font-geist-mono);
+  font-size: 0.75rem;
+  line-height: 1.3333;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+@utility mono-caption {
+  font-family: var(--font-geist-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4545;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+@utility figures {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared by menus, popovers and small dialogs: grows from its trigger, and can reverse halfway. */
+@utility float-in {
+  transform-origin: var(--transform-origin);
+  transition-property: opacity, scale;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+  &[data-starting-style],
+  &[data-ending-style] {
+    opacity: 0;
+    scale: 0.97;
+  }
+  &[data-ending-style] {
+    transition-duration: 150ms;
+  }
+  &[data-instant] {
+    transition-duration: 0ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    &[data-starting-style],
+    &[data-ending-style] {
+      scale: 1;
+    }
+  }
+}
