@@ -6,7 +6,7 @@ export function safePath(value: unknown): string {
   try {
     const url = new URL(value, ORIGIN);
     if (url.origin !== ORIGIN) return "/";
-    if (url.pathname.startsWith("//") || /^\/(sign-in|api)(\/|$)/.test(url.pathname)) return "/";
+    if (url.pathname.startsWith("//") || /^\/(sign-in|sign-up|api)(\/|$)/.test(url.pathname)) return "/";
     return url.pathname + url.search;
   } catch {
     return "/";
